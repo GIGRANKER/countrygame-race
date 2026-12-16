@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#05140f" />
+  <title>سباق الدول لايف — لعبة تيك توك التفاعلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Chakra+Petch:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/game.css" />
+</head>
+<body>
+  <div class="stage-wrap">
+    <canvas id="gameCanvas"></canvas>
+    <div class="quick-controls" title="أزرار سريعة للمعاينة — تختفي تلقائياً في البث">
+      <button id="btnQuickDemo" class="quick-btn">▶ تشغيل التجربة</button>
+      <button id="btnQuickSound" class="quick-btn">🔊 الصوت يعمل</button>
+      <button id="btnFullscreen" class="quick-btn">⛶ ملء الشاشة</button>
+      <button id="btnOpenDash" class="quick-btn primary">⚙ لوحة التحكم</button>
+    </div>
+  </div>
+
+  <script src="/js/sound.js"></script>
+  <script src="/js/flags.js"></script>
+  <script src="/js/beasts.js"></script>
+  <script src="/js/game.js"></script>
+</body>
+</html>

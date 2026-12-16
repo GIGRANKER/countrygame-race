@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Streamer Dashboard — BEAST DASH LIVE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">⚡</div>
+      <div>
+        <h1>BEAST DASH LIVE — STREAMER STUDIO</h1>
+        <small>Private control panel for TikTok Live gift synchronization</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div id="statusPill" class="status-pill">
+        <span class="status-dot"></span>
+        <span id="statusText">OFFLINE</span>
+      </div>
+      <a href="/" target="_blank" class="btn sky" style="text-decoration:none;">📱 Open 9:16 Game View</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. TikTok Live Connection -->
+    <section class="card">
+      <div class="card-header">
+        <h2>📡 TikTok Live Connection</h2>
+        <span id="viewerBadge" class="muted">Viewers: 0</span>
+      </div>
+
+      <div class="row" style="margin-bottom: 12px;">
+        <div class="field" style="max-width: 220px;">
+          <label for="connMode">Connection Mode</label>
+          <select id="connMode">
+            <option value="direct">Direct TikTok Live (@user)</option>
+            <option value="tikfinity">TikFinity Bridge (WebSocket)</option>
+          </select>
+        </div>
+
+        <div class="field" id="directGroup">
+          <label for="tiktokUsername">TikTok @Username (must be LIVE)</label>
+          <input type="text" id="tiktokUsername" placeholder="e.g. your_tiktok_name" />
+        </div>
+
+        <div class="field" id="tikfinityGroup" style="display:none;">
+          <label for="tikfinityUrl">TikFinity WebSocket URL</label>
+          <input type="text" id="tikfinityUrl" value="ws://localhost:21213" />
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="btnConnect" class="btn primary">🔌 Connect Live</button>
+        <button id="btnDisconnect" class="btn danger">✖ Disconnect</button>
+        <button id="btnDemo" class="btn warn">🎬 Start Auto-Demo Stream</button>
+      </div>
+
+      <div id="errorAlert" class="alert"></div>
+
+      <div class="obs-box">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:2px;">OBS / TIKTOK LIVE STUDIO BROWSER SOURCE (1080 × 1920)</div>
+          <code id="obsUrl">http://localhost:3000</code>
+        </div>
+        <button id="btnCopyObs" class="btn sm">📋 Copy URL</button>
+      </div>
+    </section>
+
+    <!-- 2. Simulator & Race Controls -->
+    <section class="card">
+      <div class="card-header">
+        <h2>🎮 Test Gifts &amp; Race Controls</h2>
+        <div class="row">
+          <button id="btnResetRace" class="btn sm">🔄 Restart Race</button>
+          <button id="btnResetScores" class="btn sm">🏆 Clear Wins</button>
+          <button id="btnPause" class="btn sm">⏯ Pause</button>
+        </div>
+      </div>
+      <p class="muted">Click any button below to test gift boosts, ×50 combos, and arena power-ups instantly on the Game View:</p>
+
+      <div id="simRacerGrid" class="sim-grid"></div>
+
+      <div style="margin-top: 14px;">
+        <div style="font-size:11px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">Special Power-Up Gifts</div>
+        <div id="simSpecialRow" class="row"></div>
+      </div>
+    </section>
+
+    <!-- 3. Gift -> Beast Mapping Editor -->
+    <section class="card full-span">
+      <div class="card-header">
+        <div>
+          <h2>🎁 Gift → Beast Mapping &amp; Roster</h2>
+          <p class="muted">Map any TikTok gift name to any beast. Changes sync immediately to the live race screen.</p>
+        </div>
+        <div class="row">
+          <button id="btnAddRacer" class="btn sm">+ Add Beast</button>
+          <button id="btnSaveConfig" class="btn primary">💾 Save &amp; Sync Live</button>
+          <button id="btnResetDefaults" class="btn danger sm">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:44px;">On</th>
+              <th style="width:170px;">Beast Name</th>
+              <th style="width:120px;">Animal</th>
+              <th style="width:52px;">Color</th>
+              <th style="width:58px;">Flag</th>
+              <th style="width:155px;">TikTok Gift Name</th>
+              <th style="width:60px;">Emoji</th>
+              <th>Chat Keywords (comma separated)</th>
+              <th style="width:82px;">Power</th>
+              <th style="width:44px;"></th>
+            </tr>
+          </thead>
+          <tbody id="racerTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Arena Settings -->
+    <section class="card">
+      <div class="card-header">
+        <h2>🎨 Arena Visuals &amp; Rules</h2>
+        <button id="btnSaveSettings" class="btn primary sm">💾 Apply Settings</button>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="setTitle">Arena Title</label>
+          <input type="text" id="setTitle" />
+        </div>
+        <div class="field">
+          <label for="setTheme">Visual Theme</label>
+          <select id="setTheme">
+            <option value="emerald_stadium">Emerald Stadium (Upgraded Turf)</option>
+            <option value="cyber_night">Cyber Night (Neon Arena)</option>
+            <option value="sunset_arena">Sunset Coliseum (Gold &amp; Crimson)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top: 12px;">
+        <div class="field">
+          <label for="setWinMode">Finish Line Behavior</label>
+          <select id="setWinMode">
+            <option value="continuous">Continuous Nonstop (Winner resets, race keeps going)</option>
+            <option value="round_reset">Round Reset (All beasts reset after 3s celebration)</option>
+          </select>
+        </div>
+        <div class="field" style="max-width: 170px;">
+          <label for="setTargetPoints">Points to Win</label>
+          <input type="number" id="setTargetPoints" min="10" max="10000" step="10" value="100" />
+        </div>
+        <div class="field" style="max-width: 170px;">
+          <label for="setPointsPerCoin">Points per Coin</label>
+          <input type="number" id="setPointsPerCoin" min="0.1" max="50" step="0.5" value="1" />
+        </div>
+        <div class="field" style="max-width: 170px;">
+          <label for="setVolume">SFX Volume (<span id="volVal">72</span>%)</label>
+          <input type="range" id="setVolume" min="0" max="100" step="1" />
+        </div>
+      </div>
+
+      <div class="toggles-grid">
+        <label class="toggle-item"><span>Auto-Sort Lanes by Rank</span><input type="checkbox" id="chkAutoSort" /></label>
+        <label class="toggle-item"><span>Show Country Flags</span><input type="checkbox" id="chkFlags" /></label>
+        <label class="toggle-item"><span>Chat Keyword Nudges</span><input type="checkbox" id="chkChat" /></label>
+        <label class="toggle-item"><span>Like Tap Nudges</span><input type="checkbox" id="chkLikes" /></label>
+        <label class="toggle-item"><span>Ambient Idle Trotting</span><input type="checkbox" id="chkIdle" /></label>
+        <label class="toggle-item"><span>Show Viewer Gift Feed</span><input type="checkbox" id="chkFeed" /></label>
+        <label class="toggle-item"><span>Show Bottom Gift Legend</span><input type="checkbox" id="chkLegend" /></label>
+        <label class="toggle-item"><span>Sound Effects Enabled</span><input type="checkbox" id="chkSound" /></label>
+      </div>
+    </section>
+
+    <!-- 5. Live Event Feed -->
+    <section class="card">
+      <div class="card-header">
+        <h2>⚡ Live TikTok Event Log</h2>
+        <span class="muted">Real-time gifts, combos &amp; chat</span>
+      </div>
+      <div id="logList" class="log-list">
+        <div class="muted">Waiting for live TikTok or Demo events...</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Saved &amp; synced live!</div>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
